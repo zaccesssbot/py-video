@@ -204,17 +204,7 @@ Pipeline order in the advanced workflow:
 3. Mux the temporary MP4 and WAV into a final MP4 with AAC audio
 4. Remove temporary files once the mux succeeds
 
-```mermaid
-flowchart LR
-    SCRIPT["src/advanced_video.py"] --> AUDIO["Generate the soundtrack<br/>NumPy and SciPy"]
-    SCRIPT --> FRAMES["Render the four scenes<br/>OpenCV, frame by frame"]
-    AUDIO --> WAV["output/temp_audio.wav"]
-    FRAMES --> MP4["output/temp_video.mp4"]
-    WAV --> FF{"FFmpeg on the PATH?"}
-    MP4 --> FF
-    FF -- "yes" --> FINAL["output/advanced_video_with_sound.mp4<br/>AAC audio, temporary files removed"]
-    FF -- "no" --> KEEP["The two temporary files stay<br/>as the only output"]
-```
+If FFmpeg is not on the PATH, the last two steps are skipped and the temporary MP4 and WAV are left as the output.
 
 This keeps visual generation independent from audio generation, makes debugging easier when one stage fails and scales better when adding transitions or post effects.
 
